@@ -2,6 +2,8 @@
 local_cache/linux/id_rsa.pub
 logs/
 generated/
+go_build.sh
+err
 
 # Temporary and binary files
 *~

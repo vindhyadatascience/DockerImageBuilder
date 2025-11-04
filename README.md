@@ -19,11 +19,16 @@ The entire build process is captured in version-controlled configuration files, 
     cd DockerImageBuilder
   ```
 
-2. Set up the appropriate environment. You may use your choice of package/environment manager. Here we will show how to create the appropriate environment using mamba.
+2. Set up the appropriate environment. You may use your choice of package/environment manager. Here we will show how to create the appropriate environment using uv (a fast Python package manager).
 
   ```bash
-     mamba env create -f environment.yml
-     mamba activate DockerImageBuilder
+     # Install uv if not already installed
+     curl -LsSf https://astral.sh/uv/install.sh | sh
+
+     # Create a virtual environment and install dependencies
+     uv venv
+     source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+     uv pip install -r requirements.txt
   ```
 
 3. Create the image builder script. 
