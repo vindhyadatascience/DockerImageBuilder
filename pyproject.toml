@@ -65,8 +65,8 @@ requires = ["setuptools>=72.2.0", "wheel>=0.44.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.uv]
-# Exclude development dependencies from production installs
-dev-dependencies = []
-
 # Platform-specific configuration if needed
 # environments = ["sys_platform == 'linux'", "sys_platform == 'darwin'"]
+
+[dependency-groups]
+dev = []
