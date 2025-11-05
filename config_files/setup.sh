@@ -1,7 +1,8 @@
 # Setup script for running the Tbio R and other software environment that's on NFS.
-export BUILD_PREFIX=/opt/tbio/image_build # must be new dir
+# Using /tmp for macOS compatibility - Docker has access by default
+export BUILD_PREFIX=/tmp/tbio/image_build # must be new dir
 export log_dir="logs"
-export efs_production_dir=/opt/tbio/prod
+export efs_production_dir=/tmp/tbio/prod
 
 export R_version=R-4.5.1
 export Bioconductor_version=3.21

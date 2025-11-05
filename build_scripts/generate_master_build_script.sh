@@ -124,8 +124,9 @@ EOF
 generate_dockerfile_header
 
 #docker_build_args="" # dev
-docker_build_args="--force-rm=true --no-cache" #prod # --squash=true 
+docker_build_args="--force-rm=true --no-cache --platform linux/amd64" #prod # --squash=true
 # squash was not working in earlier image builds, and buildx ignores it
+# --platform linux/amd64 added for macOS ARM compatibility
 
 output_docker_build_steps() {
     # create one or more Dockerfiles from a single bash script.

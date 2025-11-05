@@ -76,7 +76,6 @@ done
 #    apt-get -q -y autoremove
 #    apt-get -q -y autoclean
     rm -fr /var/lib/apt/lists/*
-EOR
 EOF
 
 # for R-4.2.3, this outputs 4.2

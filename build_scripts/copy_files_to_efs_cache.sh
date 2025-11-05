@@ -28,8 +28,10 @@ for temp in $local_scripts_dir $local_scripts_dir/efs build_scripts/docker $loca
   if [[ ! -d $temp ]] ; then echo "$temp not found" >& 2 ; exit 1 ; fi
 done
 
-mkdir -p $BUILD_PREFIX 
-mkdir -p $efs_cache_dir $efs_src_dir $build_binaries_dir  $build_bin_dir 
+mkdir -p $BUILD_PREFIX
+mkdir -p $efs_cache_dir $efs_src_dir $build_binaries_dir  $build_bin_dir
+# Set permissions to allow Docker containers to write
+chmod -R 777 $BUILD_PREFIX 
 
 # sticking with practice from previous builds for env vars that will persist, but not build-only env vars
 /bin/cp -f $build_config_dir/setup.sh $BUILD_PREFIX/ 
@@ -37,7 +39,12 @@ mkdir -p $efs_cache_dir $efs_src_dir $build_binaries_dir  $build_bin_dir
 
 #/bin/cp -f $local_scripts_dir/setup.sh $efs_cache_dir/
 #/bin/cp -f $local_scripts_dir/setup.sh $efs_cache_dir/
-/bin/cp -f -r --update $build_config_dir/* $local_scripts_dir $local_cache_dir $dockerfile_dir $efs_cache_dir/ 
+# Use --update flag on Linux, omit on macOS (not supported)
+if [[ "$(uname)" == "Darwin" ]]; then
+    /bin/cp -f -r $build_config_dir/* $local_scripts_dir $local_cache_dir $dockerfile_dir $efs_cache_dir/
+else
+    /bin/cp -f -r --update $build_config_dir/* $local_scripts_dir $local_cache_dir $dockerfile_dir $efs_cache_dir/
+fi 
 
 # Copy R package config
 /bin/cp -f $build_config_dir/rpkg_config.sh $BUILD_PREFIX/

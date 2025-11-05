@@ -19,31 +19,30 @@ The entire build process is captured in version-controlled configuration files, 
     cd DockerImageBuilder
   ```
 
-2. Set up the appropriate environment. You may use your choice of package/environment manager. Here we will show how to create the appropriate environment using uv (a fast Python package manager).
+2. Install Python dependencies (numpy and pandas):
 
   ```bash
-     # Install uv if not already installed
-     curl -LsSf https://astral.sh/uv/install.sh | sh
+     # Option 1: Using pip
+     pip install -r requirements.txt
 
-     # Create a virtual environment and install dependencies
-     uv venv
-     source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+     # Option 2: Using uv (faster)
+     curl -LsSf https://astral.sh/uv/install.sh | sh
      uv pip install -r requirements.txt
   ```
 
-3. Create the image builder script. 
- 
+3. Create the image builder script:
+
   ```bash
      bash generate_build.sh
   ```
 
-4. Build the image. Must use sudo privileges to create appropriate base directories. This process takes approximately an hour depending on your system.
+4. Build the image. Must use sudo privileges to create appropriate base directories. This process takes approximately an hour depending on your system:
 
   ```bash
      sudo bash go_build.sh
   ```
 
-5. Sync appropriate files to image.
+5. Sync appropriate files to image:
 
   ```bash
     sudo build_self_contained_image.sh
